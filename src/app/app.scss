@@ -1,0 +1,13 @@
+main{
+    height: 100vh;
+    header{
+        height: 15vh;
+        border: 1px solid black;
+    }
+    >div{
+        height: 85vh;
+        >div{
+            border: 1px solid black;
+        }
+    }
+}

@@ -1,0 +1,39 @@
+<div>
+    <div *ngFor="let campaign of campaignsList" >
+        <div class="card" [routerLink]="['/campaigns', campaign.id]" >
+            <div class="card-section">
+                    <div class="section-row">
+                    <h2>{{ campaign.name }}</h2>
+                </div>
+                <div class="section-row">
+                    <h3>{{ campaign.system }}</h3>
+                </div>
+            </div>
+            <div class="card-section">
+                <div class="section-row">
+                    <p>Number of text modules:</p>
+                    <p>{{ campaign.txtModules.length }}</p>
+                </div>
+                <div class="section-row">
+                    <p>Number of combat modules:</p>
+                    <p>{{ campaign.combatModules.length }}</p>
+                </div>
+                <div class="section-row">
+                    <p>Number of characters:</p>
+                    <p>{{ campaign.characters.length }}</p>
+                </div>
+            </div>
+            <div class="card-section">
+                <div class="section-row">
+                    <p>Number of sesions:</p>
+                    <p>{{ campaign.numberOfSessions }}</p>
+                </div>
+                <div class="section-row">
+                    <p>{{ campaign.date | date: 'dd/MM/yy' }}</p>
+                </div>
+                <button (click)="deleteCampaign(campaign.id, $event)">Delete</button>
+            </div>
+            
+        </div>
+    </div>
+</div>

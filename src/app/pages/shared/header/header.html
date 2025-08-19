@@ -1,0 +1,35 @@
+<div class="row content">
+    <div class="row">
+        <div class="col-1"></div>
+        <div class="col-10">
+            <div class="row">
+                <div class="col-5 section left">
+                    <nav class="right-text">
+                        <a routerLink="home" class="button-53">Home</a>
+                        <a routerLink="foro" class="button-53">Forum</a>
+                    </nav>
+                </div>
+                <div class="col-2 center-section centred-text">
+                    <img src="/images/RK_logo.png" alt="Imagen logo">
+
+                </div>
+                <div class="col-5 section right">
+                    <nav class="left-text section">
+                        <a routerLink="characters" class="button-53">Characters</a>
+                        <a routerLink="campaigns" class="button-53">Campaigns</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        <div class="col-1 log-in-section">
+            <a class="button-53 log-in" (click)="openLogIn()" >Log In</a>
+            <div class="log-in-box" [class.open]="visible">
+                <form action="">
+                    <textarea name="" id=""></textarea>
+                    <textarea name="" id=""></textarea>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+</div>

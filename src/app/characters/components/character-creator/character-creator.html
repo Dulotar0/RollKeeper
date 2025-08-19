@@ -1,0 +1,26 @@
+<div>
+    <form #formulario="ngForm" (ngSubmit)="crearPersonaje()">
+        <label for="name">Nombre</label>
+        <input id="name" type="text" name="name" [(ngModel)]="character.nombre" required>
+
+        <label for="str">STR</label>
+        <input id="str" type="number" name="str" [(ngModel)]="character.str" required required min="0" step="1">
+
+        <label for="dex">DEX</label>
+        <input id="dex" type="number" name="dex" [(ngModel)]="character.dex" required required min="0" step="1">
+
+        <label for="const">CONST</label>
+        <input id="const" type="number" name="const" [(ngModel)]="character.const" required required min="0" step="1">
+
+        <label for="int">INT</label>
+        <input id="int" type="number" name="int" [(ngModel)]="character.int" required required min="0" step="1">
+
+        <label for="sab">SAB</label>
+        <input id="sab" type="number" name="sab" [(ngModel)]="character.sab" required required min="0" step="1">
+
+        <label for="char">CHAR</label>
+        <input id="char" type="number" name="char" [(ngModel)]="character.char" required min="0" step="1">     
+
+        <button type="submit">Crear</button>
+    </form>
+</div>

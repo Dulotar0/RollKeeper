@@ -1,0 +1,7 @@
+<p>{{txt.txtName}}</p>
+<div>
+    <form (ngSubmit)="enviarFormulario()">
+        <textarea name="text" id="rolText" [(ngModel)]="writtedText" placeholder="Introduce texto aquí"></textarea>
+        <button type="submit">Guardar</button>
+    </form>
+</div>

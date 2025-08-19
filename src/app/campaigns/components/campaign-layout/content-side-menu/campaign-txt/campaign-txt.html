@@ -1,0 +1,7 @@
+<div *ngIf="txtList.length > 0">
+    <div  *ngFor="let txt of txtList">
+        <div [routerLink]="['/campaigns',campaign.id,'txtModule', txt.id]">
+            <p>{{txt.txtName}}</p>
+        </div>
+    </div>
+</div>

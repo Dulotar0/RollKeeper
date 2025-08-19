@@ -1,0 +1,16 @@
+  .card{
+    display: flex;
+    flex-direction: row;
+    .card-section{
+        width: 60vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        .section-row{
+            display: flex;
+            flex-direction: row;
+            justify-content: left;
+            align-items: center;
+        }
+    }
+}

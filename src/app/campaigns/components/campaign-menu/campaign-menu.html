@@ -1,0 +1,20 @@
+<div class="content-fluid">
+    <div class="row">
+        <h1>Campaigns</h1>
+        <div class="col-8 canpaign-list">
+            <app-campaign-list></app-campaign-list>
+        </div>
+        <div class="col-4">
+            <form #formulario="ngForm" (ngSubmit)="enviarFormulario()">
+                <label for="nombre">Nombre:</label>
+                <input id="nombre" type="text" name="nombre" [(ngModel)]="campanya.name" required>
+                <label for="sistema">Sistema:</label>
+                <input id="sistema" type="text" name="sistema" [(ngModel)]="campanya.system" required>
+                
+                <div>
+                    <button type="submit" class="button-53">Guardar Campanya</button>
+                </div>
+            </form>
+        </div>
+    </div> 
+</div>
