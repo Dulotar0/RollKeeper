@@ -35,6 +35,7 @@ export class CampaignService {
 
   saveOnLocalStorage() {
     localStorage.setItem('campaigns', JSON.stringify(this.campaignsList));
+    window.location.reload();
   }
 
   loadFromLocalStorage() {

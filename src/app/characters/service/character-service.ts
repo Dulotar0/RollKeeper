@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
 import { CharacterClass } from "../class/character-class";
+import { CampaignClass } from '../../campaigns/class/campaign-class';
+import { CampaignService } from '../../campaigns/service/campaign-service';
 
 @Injectable({
   providedIn: 'root'
@@ -7,10 +9,10 @@ import { CharacterClass } from "../class/character-class";
 
 export class CharacterService {
     private characterList: CharacterClass[] = [];
-
-    constructor(){
-        this.loadFromLocalStorage()
+    constructor(private campaignService: CampaignService) {
+        
     }
+    campaign!:CampaignClass;  
 
     addToList(character:CharacterClass){
         this.characterList.push(character);
@@ -25,6 +27,21 @@ export class CharacterService {
                 n1++;
             });
         }
+    }
+
+    loadCharacter(id:number){
+        this.campaign = this.campaignService.loadCampaignFromSessionStorage();
+        console.log(this.campaign);
+        if (!this.campaign) {
+          console.error('No hay campaña en sessionStorage');
+        }
+        const char = this.campaign.characters.find((char: CharacterClass) => char.id === id);
+        if (!char) {
+            console.error(`No se encontró personaje con id ${id}`);
+            return undefined;
+        }
+        console.log(char)
+        return char;
     }
     saveOnLocalStorage() {
         localStorage.setItem('characters', JSON.stringify(this.characterList));

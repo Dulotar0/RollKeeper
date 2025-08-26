@@ -8,6 +8,7 @@ import { CampaignDetailed } from './campaigns/components/campaign-layout/campaig
 import { CharacterCreator } from './characters/components/character-creator/character-creator';
 import { TxtDetailed } from './txtModule/components/txt-detailed/txt-detailed';
 import { CampaignLayout } from './campaigns/components/campaign-layout/campaign-layout';
+import { CharacterDetailed } from './characters/components/character-detailed/character-detailed';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -20,7 +21,8 @@ export const routes: Routes = [
         component: CampaignLayout,
         children: [
             { path: '', component: CampaignDetailed },
-            { path: 'txtModule/:txtId', component: TxtDetailed } 
+            { path: 'txtModule/:txtId', component: TxtDetailed },
+            { path: 'character/:characterId', component: CharacterDetailed } 
         ]
     },
     { path: 'characters', component: CharacterMenu },

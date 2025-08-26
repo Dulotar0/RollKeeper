@@ -29,7 +29,8 @@ export class CampaignLayout implements OnInit {
     this.campaignId = Number(this.route.snapshot.paramMap.get('id')!);
     const result = this.campaignService.getCampaign(this.campaignId);
     if (result) {
-      this.campaignService.saveCampaignOnSessionStorage(result);
+      this.campaign = result
+      this.campaignService.saveCampaignOnSessionStorage(this.campaign);
       
     } else {
       // Manejo de error, redirección o mensaje al usuario

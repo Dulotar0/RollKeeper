@@ -1,6 +1,8 @@
 
 <div *ngIf="characterList.length > 0">
     <div  *ngFor="let character of characterList" >
-        <p>{{character.name}}</p>
+        <div [routerLink]="['/campaigns',campaign.id,'character', character.id]">
+            <p>{{character.name}}</p>
+        </div>
     </div>
 </div>

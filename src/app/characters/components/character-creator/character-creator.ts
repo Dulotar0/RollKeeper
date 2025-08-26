@@ -12,21 +12,25 @@ import { Router } from '@angular/router';
   styleUrl: './character-creator.scss'
 })
 export class CharacterCreator {
-  characterService = new CharacterService();
-  character = {
-      id: this.characterService.getNextId(),
-      nombre:'',
-      str:0,
-      dex:0,
-      const:0,
-      int:0,
-      sab:0,
-      char:0,
-    }
-  constructor(private router: Router) {
+  constructor(
+    private router: Router,
+    private characterService: CharacterService
+  ) {
+    // inicializas al crear el componente
     this.characterService.loadFromLocalStorage();
+    this.character.id = this.characterService.getNextId();
   }
-   crearPersonaje(){
+  character = {
+    id: 0,
+    nombre:'',
+    str:0,
+    dex:0,
+    const:0,
+    int:0,
+    sab:0,
+    char:0,
+  }
+  crearPersonaje(){
     var newCharacter = new CharacterClass(this.character.id,this.character.nombre,this.character.str,this.character.dex,this.character.const,this.character.int,this.character.sab,this.character.char)
     this.characterService.addToList(newCharacter);
     this.characterService.saveOnLocalStorage();

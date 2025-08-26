@@ -30,7 +30,6 @@ export class CampaignMenu {
         this.campanya.system
       )
       this.campaignServices.addToList(newCampaign)
-      window.location.reload();
     }  
   }
 }
